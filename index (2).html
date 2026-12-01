@@ -1,0 +1,325 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Safa ke 5 Mahine</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;700&family=Nunito:wght@400;600;800&display=swap">
+<style>
+/* Layout: a school notebook. Cover label up top, ruled pages below, sticky notes and a letter at the end. */
+:root {
+  --bg: #fbeef3;
+  --paper: #fffafc;
+  --ink: #1f2a6b;
+  --accent: #e0457b;
+  --muted: #6a6f9c;
+  --line: #d6dcf6;
+  --margin: #f3a3be;
+  --note1: #fff1a8;
+  --note2: #c9f0dd;
+  --note3: #d7e6ff;
+  --note4: #ffd6e4;
+  --note-ink: #2b2f55;
+  --font-hand: "Caveat", "Segoe Print", "Bradley Hand", cursive;
+  --font-body: "Nunito", system-ui, -apple-system, "Segoe UI", sans-serif;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #12142b;
+    --paper: #1b1e3d;
+    --ink: #d4daff;
+    --accent: #ff7aa8;
+    --muted: #959bd0;
+    --line: #2b3162;
+    --margin: #7a3a58;
+    --note1: #4b4520;
+    --note2: #1f4a3a;
+    --note3: #26407a;
+    --note4: #6a2f48;
+    --note-ink: #f2f3ff;
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #12142b;
+  --paper: #1b1e3d;
+  --ink: #d4daff;
+  --accent: #ff7aa8;
+  --muted: #959bd0;
+  --line: #2b3162;
+  --margin: #7a3a58;
+  --note1: #4b4520;
+  --note2: #1f4a3a;
+  --note3: #26407a;
+  --note4: #6a2f48;
+  --note-ink: #f2f3ff;
+  color-scheme: dark;
+}
+
+* { box-sizing: border-box; }
+body {
+  background: var(--bg);
+  color: var(--ink);
+  font-family: var(--font-body);
+  font-size: 17px;
+  line-height: 1.65;
+  padding-block: 2rem 4rem;
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+}
+.wrap { max-width: 760px; margin: 0 auto; display: flex; flex-direction: column; gap: 2.75rem; }
+h1, h2, h3 { font-family: var(--font-hand); font-weight: 700; line-height: 1.05; margin: 0; text-wrap: balance; }
+p { margin: 0; }
+
+/* Cover */
+.cover { display: flex; flex-direction: column; align-items: center; gap: 1.25rem; text-align: center; padding-top: 1rem; }
+.label {
+  width: min(100%, 420px);
+  background: var(--paper);
+  border: 3px solid var(--ink);
+  border-radius: 6px;
+  padding: 1rem 1.25rem 1.25rem;
+  transform: rotate(-1.5deg);
+  box-shadow: 6px 6px 0 var(--accent);
+  text-align: left;
+}
+.label .school { font-size: .72rem; letter-spacing: .18em; text-transform: uppercase; color: var(--muted); font-weight: 800; text-align: center; padding-bottom: .5rem; border-bottom: 2px solid var(--ink); }
+.label .row { display: flex; gap: .6rem; align-items: baseline; font-family: var(--font-hand); font-size: 1.55rem; line-height: 1.5; border-bottom: 1.5px dashed var(--line); }
+.label .row span:first-child { color: var(--muted); font-size: 1.15rem; flex: none; min-width: 5.2rem; }
+.label .row span:last-child { min-width: 0; overflow-wrap: anywhere; }
+.cover h1 { font-size: clamp(3.2rem, 14vw, 5.5rem); color: var(--accent); }
+.cover .sub { max-width: 34ch; color: var(--muted); }
+
+/* Counter */
+.counter { display: grid; grid-template-columns: repeat(3, 1fr); gap: .75rem; }
+.tile { background: var(--paper); border: 2px solid var(--line); border-radius: 10px; padding: .9rem .5rem; text-align: center; }
+.tile b { display: block; font-family: var(--font-hand); font-size: 2.6rem; line-height: 1; color: var(--accent); font-variant-numeric: tabular-nums; }
+.tile small { color: var(--muted); font-weight: 600; font-size: .82rem; }
+.countline { text-align: center; font-family: var(--font-hand); font-size: 1.7rem; margin-top: -.75rem; line-height: 1.2; }
+
+/* Ruled page */
+.page {
+  background-color: var(--paper);
+  background-image:
+    linear-gradient(to right, transparent 2.6rem, var(--margin) 2.6rem, var(--margin) calc(2.6rem + 2px), transparent calc(2.6rem + 2px)),
+    repeating-linear-gradient(to bottom, transparent 0, transparent 1.74rem, var(--line) 1.74rem, var(--line) calc(1.74rem + 1px));
+  border: 2px solid var(--line);
+  border-radius: 10px;
+  padding: 1.25rem 1.25rem 1.5rem 3.6rem;
+}
+.page h2 { font-size: 2.3rem; color: var(--accent); margin-bottom: .6rem; }
+.page .lead { color: var(--muted); margin-bottom: 1rem; }
+
+/* Timeline */
+.months { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: .35rem; }
+.months li { display: grid; grid-template-columns: 5.4rem 1fr; gap: .75rem; align-items: baseline; min-width: 0; }
+.months .d { font-family: var(--font-hand); font-size: 1.45rem; color: var(--accent); font-weight: 700; }
+.months .t { min-width: 0; }
+.months li.final .t { font-weight: 800; }
+
+/* Reasons */
+.reasons { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 1rem; }
+.reason { background: var(--paper); border: 2px solid var(--ink); border-radius: 10px; padding: 1rem 1.1rem 1.1rem; display: flex; flex-direction: column; gap: .35rem; min-width: 0; }
+.reason:nth-child(odd) { transform: rotate(-.7deg); }
+.reason:nth-child(even) { transform: rotate(.7deg); }
+.reason .n { font-family: var(--font-hand); font-size: 1rem; color: var(--muted); }
+.reason h3 { font-size: 1.7rem; color: var(--accent); }
+.reason p { font-size: .98rem; }
+.section-title { font-size: 2.4rem; color: var(--ink); margin-bottom: 1rem; }
+
+/* Sticky notes */
+.notes { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 1.1rem; }
+.note { color: var(--note-ink); padding: 1.1rem 1.1rem 1.25rem; border-radius: 3px; box-shadow: 3px 5px 0 rgba(31, 42, 107, .14); min-width: 0; }
+.note:nth-child(1) { background: var(--note1); transform: rotate(-1.6deg); }
+.note:nth-child(2) { background: var(--note2); transform: rotate(1.2deg); }
+.note:nth-child(3) { background: var(--note3); transform: rotate(-.8deg); }
+.note:nth-child(4) { background: var(--note4); transform: rotate(1.6deg); }
+.note h3 { font-size: 1.55rem; margin-bottom: .35rem; }
+.note p { font-size: .98rem; }
+
+/* Heart button */
+.heart-zone { display: flex; flex-direction: column; align-items: center; gap: .6rem; text-align: center; }
+.heart-btn {
+  font-family: var(--font-hand); font-weight: 700; font-size: 1.6rem;
+  background: var(--accent); color: #fff; border: 0; border-radius: 999px;
+  padding: .55rem 1.6rem; cursor: pointer; box-shadow: 0 4px 0 rgba(0,0,0,.18);
+}
+.heart-btn:active { transform: translateY(2px); box-shadow: 0 2px 0 rgba(0,0,0,.18); }
+.heart-btn:focus-visible { outline: 3px solid var(--ink); outline-offset: 3px; }
+.heart-count { color: var(--muted); font-weight: 600; font-variant-numeric: tabular-nums; }
+.pop { position: fixed; pointer-events: none; font-size: 1.6rem; color: var(--accent); z-index: 20; animation: rise 1.1s ease-out forwards; }
+@keyframes rise { from { opacity: 1; transform: translate(0, 0) scale(.7); } to { opacity: 0; transform: translate(var(--dx), -140px) scale(1.4); } }
+
+/* Letter */
+.letter { background: var(--paper); border: 2px solid var(--ink); border-radius: 10px; padding: 1.5rem 1.4rem 1.6rem; display: flex; flex-direction: column; gap: 1rem; position: relative; box-shadow: 6px 6px 0 var(--accent); }
+.letter h2 { font-size: 2.5rem; color: var(--accent); }
+.letter p { font-size: 1.04rem; }
+.letter .sign { font-family: var(--font-hand); font-size: 1.9rem; text-align: right; color: var(--accent); line-height: 1.2; }
+.foot { text-align: center; color: var(--muted); font-family: var(--font-hand); font-size: 1.4rem; line-height: 1.3; }
+
+@media (max-width: 480px) {
+  body { font-size: 16px; }
+  .page { padding-left: 3.3rem; }
+  .months li { grid-template-columns: 4.6rem 1fr; }
+  .tile b { font-size: 2.2rem; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .pop { animation-duration: .01s; }
+}
+</style>
+
+<style>html{color-scheme:light dark}body{margin:0}</style>
+</head>
+<body>
+<main class="wrap">
+
+  <section class="cover">
+    <div class="label" aria-label="Notebook label">
+      <div class="school">Meri Zindagi ki Copy</div>
+      <div class="row"><span>Naam:</span><span>Safa (cupcake noorulain)</span></div>
+      <div class="row"><span>Umar:</span><span>18 saal, dil mera</span></div>
+      <div class="row"><span>Class:</span><span>Muftia sahiba</span></div>
+      <div class="row"><span>Subject:</span><span>Meri jaan, meri soulmate</span></div>
+    </div>
+    <h1>Safa, 5 mahine ho gaye</h1>
+    <p class="sub">5 July se 5 December tak. Yeh page sirf tumhare liye hai, meri chhoti si masoom bachi.</p>
+  </section>
+
+  <section aria-label="Hum kitne din se saath hain">
+    <div class="counter">
+      <div class="tile"><b id="d">0</b><small>din saath</small></div>
+      <div class="tile"><b id="h">0</b><small>ghantay</small></div>
+      <div class="tile"><b id="m">0</b><small>minute</small></div>
+    </div>
+    <p class="countline" id="countline"></p>
+  </section>
+
+  <section class="page">
+    <h2>Hamari kahani</h2>
+    <p class="lead">Pehle salaam se aaj tak.</p>
+    <ul class="months">
+      <li><span class="d">5 July</span><span class="t">Tumhara pehla salaam aaya. Ek chhota sa message, aur sab kuch badal gaya.</span></li>
+      <li><span class="d">Phir</span><span class="t">Maine apni saari feelings tumhare saamne rakh di. Tum ne unhein pyar se sambhal liya.</span></li>
+      <li><span class="d">5 Aug</span><span class="t">Pehla mahina. Tum meri aadat ban gayi.</span></li>
+      <li><span class="d">5 Sep</span><span class="t">Doosra mahina. Tumhari baatein meri sab se pasandida awaaz ban gayin.</span></li>
+      <li><span class="d">5 Oct</span><span class="t">Teesra mahina. Tumhari possessiveness mere liye sukoon ban gayi.</span></li>
+      <li><span class="d">5 Nov</span><span class="t">Chautha mahina. Ab tumhare bina din adhoora lagta hai.</span></li>
+      <li class="final"><span class="d">5 Dec</span><span class="t">Paanchwa mahina. Aur main abhi bhi pehle din jaisa khush hun.</span></li>
+    </ul>
+  </section>
+
+  <section>
+    <h2 class="section-title">5 wajahein jin ki wajah se tum tum ho</h2>
+    <div class="reasons">
+      <article class="reason">
+        <span class="n">wajah 1</span>
+        <h3>Tumhari masoomiyat</h3>
+        <p>Tum bilkul ek chhote bache jaisi ho. Tumhari muskurahat se mera poora din theek ho jata hai.</p>
+      </article>
+      <article class="reason">
+        <span class="n">wajah 2</span>
+        <h3>Stationary ka junoon</h3>
+        <p>Pens, copies, sticky notes, tum sab jama karti ho. Main chahta hun tumhari zindagi ke har page par mera naam likha ho.</p>
+      </article>
+      <article class="reason">
+        <span class="n">wajah 3</span>
+        <h3>Biryani wali mohabbat</h3>
+        <p>Biryani samne ho to tum duniya bhool jati ho. Bas itna yaad rakhna, main usse zyada tumhara hun.</p>
+      </article>
+      <article class="reason">
+        <span class="n">wajah 4</span>
+        <h3>Muftia sahiba</h3>
+        <p>Itni samajhdar, itni pyari, aur phir bhi meri cupcake. Tumhein dekh kar fakhar bhi hota hai, pyar bhi.</p>
+      </article>
+      <article class="reason">
+        <span class="n">wajah 5</span>
+        <h3>Tumhari possessiveness</h3>
+        <p>Tum mujhe kisi aur ke saath bardasht nahi karti. Isi se mujhe pata chalta hai tum mujhe kitna apna samajhti ho.</p>
+      </article>
+    </div>
+  </section>
+
+  <section>
+    <h2 class="section-title">Jab kabhi...</h2>
+    <div class="notes">
+      <div class="note"><h3>Jab tum udaas ho</h3><p>Yaad rakhna, tumhari ek muskurahat ke liye main kuch bhi kar sakta hun.</p></div>
+      <div class="note"><h3>Jab meri yaad aaye</h3><p>Main bhi usi waqt tumhein yaad kar raha hota hun. Hamesha.</p></div>
+      <div class="note"><h3>Jab tum ruthi ho</h3><p>Mujhe bata do. Main manana jaanta hun, aur cupcake saath laata hun.</p></div>
+      <div class="note"><h3>Jab shak ho</h3><p>Mera dil sirf tumhara hai. Koi doosri ladki us mein jagah nahi bana sakti.</p></div>
+    </div>
+  </section>
+
+  <section class="heart-zone">
+    <button class="heart-btn" id="heartBtn" type="button">Safa, yahan tap karo</button>
+    <p class="heart-count">Mohabbat ka count: <span id="hc">0</span></p>
+  </section>
+
+  <section class="letter" aria-label="Khat">
+    <h2>Mere dil ka khat</h2>
+    <p>Meri Safa,</p>
+    <p>5 July ko tumhara pehla salaam aaya tha. Mujhe nahi pata tha ke ek chhota sa message meri zindagi ka sab se khoobsurat mod ban jayega. Phir maine apni saari feelings tumhare saamne rakh di, aur tum ne unhein ek masoom bache ki tarah sambhal liya, jaise koi apni sab se pyari cheez sambhalta hai.</p>
+    <p>Aaj 5 mahine ho gaye. In 5 mahino mein maine seekha ke mohabbat shor nahi karti. Wo tumhari ek chhoti si baat mein chhupi hoti hai, tumhare ek "sirf mere ho na?" mein.</p>
+    <p>Tum jo stationary dekh kar khush ho jati ho, jo biryani par dil haar jati ho, jo kisi aur ladki ka zikr bhi bardasht nahi karti, tum mujhe isi liye aur zyada pyari lagti ho. Tumhari possessiveness mujhe dar nahi deti, sukoon deti hai, kyunki isse pata chalta hai ke tum mujhe apna samajhti ho. Aur sach yeh hai ke main sirf tumhara hun.</p>
+    <p>Mujhe tumse ek wada karna hai. Jitne mahine aayenge, main tumhein pehle se zyada pyar dunga, pehle se zyada izzat dunga, aur har dafa tumhein yeh mehsoos karwaunga ke tum mere liye is duniya ki sab se khaas ladki ho.</p>
+    <p>Happy 5 Months, meri muftia sahiba. Meri cupcake. Meri soulmate.</p>
+    <p class="sign">Hamesha sirf tumhara</p>
+  </section>
+
+  <p class="foot">5 July 2026 &rarr; 5 December 2026 &rarr; hamesha</p>
+</main>
+
+<script>
+(function () {
+  var start = new Date(2026, 6, 5, 0, 0, 0);
+  var milestone = new Date(2026, 11, 5, 0, 0, 0);
+  var elD = document.getElementById('d');
+  var elH = document.getElementById('h');
+  var elM = document.getElementById('m');
+  var line = document.getElementById('countline');
+
+  function tick() {
+    var now = new Date();
+    var diff = Math.max(0, now - start);
+    var mins = Math.floor(diff / 60000);
+    elD.textContent = Math.floor(mins / 1440);
+    elH.textContent = Math.floor(mins / 60).toLocaleString('en-US');
+    elM.textContent = mins.toLocaleString('en-US');
+
+    var today = new Date(now.getFullYear(), now.getMonth(), now.getDate());
+    var left = Math.round((milestone - today) / 86400000);
+    if (left > 1) line.textContent = '5 mahine mukammal hone mein ' + left + ' din baqi hain';
+    else if (left === 1) line.textContent = 'Kal hamare 5 mahine mukammal ho jayenge';
+    else if (left === 0) line.textContent = 'Aaj hamare 5 mahine mukammal hain. Mubarak ho, meri jaan!';
+    else line.textContent = '5 mahine mukammal. Ab chhathe ki taraf.';
+  }
+  tick();
+  setInterval(tick, 30000);
+
+  var btn = document.getElementById('heartBtn');
+  var hc = document.getElementById('hc');
+  var count = 0;
+  btn.addEventListener('click', function (e) {
+    count += 1;
+    hc.textContent = count;
+    var rect = btn.getBoundingClientRect();
+    var x = e.clientX || rect.left + rect.width / 2;
+    var y = e.clientY || rect.top;
+    for (var i = 0; i < 5; i++) {
+      var s = document.createElement('span');
+      s.className = 'pop';
+      s.textContent = '♥';
+      s.style.left = (x + (Math.random() * 60 - 30)) + 'px';
+      s.style.top = (y - 10) + 'px';
+      s.style.setProperty('--dx', (Math.random() * 80 - 40) + 'px');
+      document.body.appendChild(s);
+      (function (el) { setTimeout(function () { el.remove(); }, 1200); })(s);
+    }
+  });
+})();
+</script>
+
+</body>
+</html>
